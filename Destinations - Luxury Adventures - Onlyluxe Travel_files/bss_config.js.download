@@ -1,0 +1,53 @@
+define([
+    'jquery',
+    'Eightteentech_Relatedexp/js/jquery.magnific-popup.min'
+], function ($) {
+    $.widget('bss.bss_config', {
+        _create: function () {
+            var isEnabled = this.options.isEnabled;
+            
+                this.eventListener(this);
+                
+        },
+        eventListener: function ($widget) {
+
+            $(document).ready(function() {
+                $(document).on('click', '.bss-quickview', function() {
+                    var prodUrl = $(this).attr('data-quickview-url');
+                    if (prodUrl.length) {
+                        $widget.openPopup(prodUrl);
+                    }
+                });
+                
+            });
+        },
+       
+        openPopup: function (prodUrl) {
+
+            if (!prodUrl.length) {
+                return false;
+            }
+            
+            $.magnificPopup.open({
+                items: {
+                  src: prodUrl
+                },
+                type: 'iframe',
+                closeOnBgClick: false,
+                scrolling: false,
+                preloader: true,
+                tLoading: '',
+                callbacks: {
+                    open: function() {
+                      $('.mfp-preloader').css('display', 'block');
+                      $("iframe.mfp-iframe").contents().find("html").addClass("bss_loader");
+                    },                   
+                    close: function() {
+                      $('.mfp-preloader').css('display', 'none');
+                    }
+                }
+            });
+        }
+    });
+    return $.bss.bss_config;
+});
