@@ -13505,10 +13505,19 @@ require([
       if(read(LS_W).some(function(x){return x.id===d.id;})){ hb.classList.add('is-on'); hb.setAttribute('aria-pressed','true'); }
       hb.addEventListener('click',function(e){
         e.preventDefault(); e.stopPropagation();
-        var list=read(LS_W);
-        if(!list.some(function(x){return x.id===d.id;})){ list.push(d); write(LS_W,list); }
-        hb.classList.add('is-on'); hb.setAttribute('aria-pressed','true');
-        window.open('wishlist.html','_blank');
+        var list=read(LS_W), idx=-1;
+        list.forEach(function(x,k){ if(x.id===d.id) idx=k; });
+        if(idx>-1){
+          list.splice(idx,1);
+          write(LS_W,list);
+          hb.classList.remove('is-on'); hb.setAttribute('aria-pressed','false');
+          flash('Removed from your wishlist');
+        }else{
+          list.push(d);
+          write(LS_W,list);
+          hb.classList.add('is-on'); hb.setAttribute('aria-pressed','true');
+          flash('Added to your wishlist');
+        }
       });
       cmpBtn.addEventListener('click',function(){ toggleCompare(d); });
     }
