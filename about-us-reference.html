@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Luxury Adventures | Onlyluxe Travel (reference design)</title>
+<meta name="description" content="Onlyluxe Travel: hand-crafted luxury adventures, rail journeys, cruises and family holidays. Specialists who visit every destination we offer.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Theme from the live site: Roboto, #231f20 text, yellow #f1cf64 accents, 994px content width.
+     One background throughout (no alternating bands). */
+  :root {
+    --text: #231f20;
+    --bg: #fcfcfc;
+    --white: #ffffff;
+    --line: #e4e2e2;
+    --muted: #5a5556;
+    --accent: #f1cf64;
+    --todo-bg: #fff4d6;
+    --todo-line: #d9a528;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: Roboto, sans-serif; font-size: 15px; line-height: 23px; letter-spacing: 0.5px; color: var(--text); background: var(--bg); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--text); }
+  .wrap { width: 994px; max-width: calc(100% - 30px); margin: 0 auto; }
+
+
+  section { padding: 70px 0; }
+  h2 { font-size: 20px; font-weight: 500; letter-spacing: 3.2px; text-transform: uppercase; line-height: 24px; margin: 0 0 14px; }
+  h2::after { content: ""; display: block; width: 48px; height: 3px; background: var(--accent); margin-top: 14px; }
+  .eyebrow { display: block; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  h3 { font-size: 18px; font-weight: 500; line-height: 22px; margin: 0 0 10px; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 19px; line-height: 30px; font-weight: 500; margin: 0 0 20px; }
+  .muted { color: var(--muted); }
+  .center { text-align: center; }
+  .center h2::after { margin-left: auto; margin-right: auto; }
+
+  /* Placeholder for facts the client must supply */
+  .todo { background: var(--todo-bg); border-left: 4px solid var(--todo-line); padding: 1px 6px; font-size: 0.92em; color: #6b4e00; }
+
+  /* Hero */
+  .hero { padding: 70px 0 0; background: var(--bg); color: var(--text); }
+  .hero .wrap { padding-bottom: 0; }
+  .page-title { font-size: 48px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; line-height: 56px; margin: 0 0 16px; }
+  .hero .lead { color: var(--text); margin: 0; max-width: 640px; }
+
+  /* Intro */
+  .intro { padding-bottom: 40px; }
+  .intro p.body { font-size: 17px; line-height: 28px; max-width: 800px; margin: 0 auto; text-align: center; color: var(--muted); }
+
+  /* Split layout (image + text) */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .split.flip > img { order: 2; }
+  .split img.wide { aspect-ratio: 4 / 3; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .stat { border-top: 3px solid var(--accent); padding: 24px 10px 0; text-align: center; }
+  .stat .num { display: block; font-size: 44px; font-weight: 700; letter-spacing: 1px; line-height: 50px; margin-bottom: 6px; }
+  .stat .label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Cards */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .card { background: var(--white); padding: 30px 26px; border: 1px solid var(--line); }
+  .card .idx { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--muted); margin-bottom: 10px; }
+  .card .more { display: inline-block; margin-top: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .card .shot { width: calc(100% + 52px); max-width: none; margin: -30px -26px 22px; aspect-ratio: 16 / 10; object-fit: cover; }
+  .experience .card { padding: 0 0 26px; }
+  .experience .card .shot { width: 100%; margin: 0 0 22px; }
+  .experience .card > *:not(.shot) { margin-left: 26px; margin-right: 26px; }
+  .experience .card .more { margin-left: 26px; }
+  .experience .card .shot { margin-left: 0; margin-right: 0; }
+
+  /* Video tiles (Instagram) */
+  .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feed { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .feed a { text-decoration: none; }
+  .feed img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; margin-bottom: 10px; }
+  .feed span { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }  .video-tile { position: relative; aspect-ratio: 9 / 14; background: #231f20; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 20px; }
+  .video-embed { padding: 0; background: #fff; }
+  .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }  .video-tile .play { width: 56px; height: 56px; border: 2px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .video-tile .play::after { content: ""; border-left: 14px solid var(--accent); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+  .video-tile small { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
+  .video-tile .todo { background: rgba(255,244,214,0.12); color: #f7e3a0; border-left-color: var(--accent); }
+
+  /* Buttons */
+  .btn { display: inline-block; background: var(--accent); color: #000; border: 1px solid #000; padding: 12px 40px; font-size: 14px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; margin: 0 8px 12px 0; }
+  .btn.ghost { background: transparent; color: var(--text); }
+
+  /* Testimonials */
+  .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-top: 25px; }
+  blockquote { margin: 0; background: var(--white); border: 1px solid var(--line); padding: 28px; }
+  blockquote p { font-style: italic; font-size: 16px; line-height: 26px; }
+  blockquote footer { font-size: 13px; color: var(--muted); font-style: normal; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* Closing banner (uses the rewards beach image) */
+  .closing { position: relative; background: #231f20 url("images/site/home_bg-rewards.jpg") center / cover no-repeat; color: #fff; text-align: center; padding: 110px 0; }
+  .closing::before { content: ""; position: absolute; inset: 0; background: rgba(35,31,32,0.55); }
+  .closing .wrap { position: relative; }
+  .closing h2 { color: #fff; }
+  .closing h2::after { margin-left: auto; margin-right: auto; }
+  .closing p { font-size: 17px; margin-bottom: 28px; }
+  .closing .btn.ghost { color: #fff; border-color: #fff; }
+
+  @media (max-width: 860px) {
+    .page-title { font-size: 32px; letter-spacing: 3px; line-height: 40px; }
+    .split { grid-template-columns: 1fr; gap: 30px; }
+    .split.flip > img { order: 0; }
+    .three, .four, .quotes, .videos { grid-template-columns: 1fr; }
+    .feed { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    section { padding: 50px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reference design only. Yellow markers show facts the client must supply or confirm before publishing. -->
+
+
+<main>
+  <!-- 1. Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <h1 class="page-title">About Us</h1>
+    </div>
+  </div>
+
+  <!-- 2. Intro -->
+  <section class="intro">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:24px;"><h2>Hand crafted travel experiences that inspire and reward</h2></div>
+      <p class="body">At Onlyluxe Travel, we believe the best travel is personal, immersive and unforgettable. Since 2009, we have designed luxury holidays across 10 regions of the world, from guided walks, cycling tours and small-ship cruises to rail journeys, family adventures, honeymoons, wellness retreats and gourmet escapes. Every itinerary is shaped by our specialists and supported by our travel concierge team from your first conversation until long after you return home.</p>
+    </div>
+  </section>
+
+  <!-- 3. Story -->
+  <section id="story" style="padding-top:0;">
+    <div class="wrap split">
+      <img src="images/site/home_bespoke-kids.jpg" alt="Local children at a festival in Bhutan">
+      <div>
+        <h2>Redefining travel</h2>
+        <p class="lead">Founded in 2009, we have redefined travel as the art of curating extraordinary, soul-enriching experiences for the discerning voyager.</p>
+        <p>Each journey is thoughtfully designed to weave together the rarest expressions of luxury: immersive, authentic and deeply personal. From secluded chalets in the Alps to sun-drenched private villas by the sea, every detail is handpicked to inspire, captivate and reward.</p>
+        <p>Our philosophy draws on the world's finest elements: nature's pristine beauty, the richness of culture, the vibrancy of community and the intricacies of local craft.</p>
+        <p><span class="todo">[Add: founder or company name, if the client wants a founder story]</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Stats -->
+  <section style="padding-top:0;">
+    <div class="wrap stats">
+      <div class="stat">
+        <span class="num">17</span>
+        <span class="label">Years in business (2009 to 2026)</span>
+      </div>
+      <div class="stat">
+        <span class="num">89</span>
+        <span class="label">Destination pages, across 10 regions</span>
+      </div>
+      <div class="stat">
+        <span class="num"><span class="todo">TBC</span></span>
+        <span class="label">Travellers hosted: client to supply</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Specialists -->
+  <section id="specialists">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:40px;">
+        <h2>Our specialists</h2>
+        <p class="lead" style="max-width:720px; margin:0 auto;">Our specialists visit the places we offer you, so every recommendation comes from first-hand knowledge.
+          <span class="todo">[Confirm: do all specialists travel to every destination?]</span></p>
+      </div>
+      <div class="three">
+        <div class="card">
+          <div class="idx">01</div>
+          <h3>First-hand knowledge</h3>
+          <p>We craft journeys to show you the true side of a country and provide authentic experiences.</p>
+          <p class="todo">[Add: number of specialists and regions covered]</p>
+        </div>
+        <div class="card">
+          <div class="idx">02</div>
+          <h3>Expert local guides</h3>
+          <p>We use only the best expert guides and provide insider tips. Your journey is in their safe and capable hands.</p>
+          <p class="todo">[Add: how guides are selected and vetted]</p>
+        </div>
+        <div class="card">
+          <div class="idx">03</div>
+          <h3>Personal service</h3>
+          <p>We look after you from the first conversation with a specialist until after you have returned home.</p>
+          <p class="todo">[Add: named concierge process, if offered]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Experiences by holiday type (links to live category pages) -->
+  <section id="experiences" style="padding-top:0;">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:40px;">
+        <h2>Our experiences</h2>
+        <p class="muted" style="max-width:640px; margin:0 auto;">Choose the way you want to travel. Every holiday type is designed around the same standard of guiding, accommodation and service.</p>
+      </div>
+      <div class="three experience">
+        <div class="card">
+          <img class="shot" src="images/site/catalog_category_new-zealand-aoraki-mt-cook-hooker-valley-walk-trail-canterbury-miles-holden-2560x1120_1.jpg" alt="Hiker on a New Zealand walking trail">
+          <h3>Walks</h3>
+          <p>Guided and self-guided walks through national parks, coastlines and mountain ranges.</p>
+          <a class="more" href="https://onlyluxe.com.au/walks.html">See all walks</a>
+        </div>
+        <div class="card">
+          <img class="shot" src="images/cycling.webp" alt="Cycling holiday">
+          <h3>Cycling</h3>
+          <p>Luxury cycling holidays, from rail trails to multi-day routes through varied terrain.</p>
+          <a class="more" href="https://onlyluxe.com.au/cycling-tours-cycling-holidays.html">See all cycling</a>
+        </div>
+        <div class="card">
+          <img class="shot" src="images/site/catalog_category_cruise-expeditions-Galapagos-2560x1280.jpg" alt="Expedition cruise ship">
+          <h3>Cruises &amp; yachts</h3>
+          <p>Small-ship and yacht voyages to reefs, islands and remote coastlines.</p>
+          <a class="more" href="https://onlyluxe.com.au/sea-experience.html">See all cruises</a>
+        </div>
+        <div class="card">
+          <img class="shot" src="images/site/catalog_category_family-travel-Redwoods-Treewalk-Rotorua-2560x1440.jpg" alt="Family at the Redwoods Treewalk, Rotorua">
+          <h3>Family holidays</h3>
+          <p>Adventures designed so the whole family can explore together.</p>
+          <a class="more" href="https://onlyluxe.com.au/family-holiday.html">See family holidays</a>
+        </div>
+        <div class="card">
+          <img class="shot" src="images/site/catalog_category_lions-sand-africa-sleep-out-honeymoon-2560.jpg" alt="Honeymoon sleep-out in Africa">
+          <h3>Honeymoons</h3>
+          <p>Private, romantic itineraries for couples celebrating a milestone.</p>
+          <a class="more" href="https://onlyluxe.com.au/honeymoons.html">See honeymoons</a>
+        </div>
+        <div class="card">
+          <img class="shot" src="images/site/catalog_category_Amansara-Cambodia-wellness-travel-onlyluxe-2560x1280.jpg" alt="Wellness retreat in Cambodia">
+          <h3>Wellness &amp; gourmet</h3>
+          <p>Retreats and culinary journeys built around restoration and local produce.</p>
+          <a class="more" href="https://onlyluxe.com.au/wellness.html">See wellness</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 8. Commitments (placeholders only; client to confirm each) -->
+  <section id="commitments" style="padding-top:0;">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:40px;">
+        <h2>Our commitments</h2>
+      </div>
+      <div style="max-width:320px; margin:0 auto;">
+        <div class="card"><h3>We are serious about delivering</h3><p>Our team focus on transforming a well-planned trip into a life-enriching experience that sophisticated travellers will never forget.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- From the feed (Instagram link-in-bio images) -->
+  <section id="feed" style="padding-top:0;">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:40px;">
+        <h2>From the road</h2>
+      </div>
+      <div class="feed">
+        <a href="https://onlyluxe.com.au/experience/walks/walking-by-region/europe/italy/the-dolomites.html"><img src="images/feed-dolomites.jpg" alt="Walking in the Dolomites, Italy"><span>Dolomites, Italy</span></a>
+        <a href="https://onlyluxe.com.au/destinations/asia/japan/hokkaido.html"><img src="images/feed-hokkaido.jpg" alt="Onsen with Mt Yotei, Hokkaido"><span>Hokkaido, Japan</span></a>
+        <a href="https://onlyluxe.com.au/destinations/indian-subcontinent/bhutan-hiking-trekking.html"><img src="images/feed-bhutan.jpg" alt="Hiking in Bhutan"><span>Bhutan</span></a>
+        <a href="https://onlyluxe.com.au/destinations/europe/armenia.html"><img src="images/feed-armenia.jpg" alt="Mount Ararat view, Armenia"><span>Armenia</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Testimonials -->
+  <section id="testimonials" style="padding-top:0;">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:10px;">
+        <h2>Testimonials</h2>
+      </div>
+      <div class="quotes">
+        <blockquote>
+          <p>This trio combination gave us the chance to see the natural wonder and breathtaking beauty from land, sea and air. We learned a lot about Milford Sound and the sea life from our guides and the cruise staff. The overnight cruise was absolutely amazing. The staff were incredibly welcoming, and nothing beats the views from our bed in our cabin.</p>
+          <footer>Brad &amp; Jenny · Iconic Fiordland, 5 days/4 nights · <span class="todo">[Year]</span></footer>
+        </blockquote>
+        <blockquote>
+          <p>Doing this holiday package with Onlyluxe was the best decision I made. It was my first time in New Zealand, and it definitely won't be my last. Onlyluxe was professional and approachable, kept me up to date and provided all the information I needed. I felt very safe and welcome throughout.</p>
+          <footer>Tracy · Iconic Fiordland, 5 days/4 nights · <span class="todo">[Year]</span></footer>
+        </blockquote>
+        <blockquote>
+          <p>This tour exceeded our expectations, from the quality of our guides to the breathtaking scenery and exhilarating hikes. Everything was very well organised and taken care of. Our highlights were the Milford Sound overnight cruise and the heli-hike over the Kepler Track.</p>
+          <footer>Trevor · Fiordland, Milford Sound and Kepler Track · <span class="todo">[Year]</span></footer>
+        </blockquote>
+        <blockquote>
+          <p>The accommodation was boutique style with a lovely atmosphere, and the lodges on the Queen Charlotte Track and in Abel Tasman National Park have beautiful natural settings. We had Ben and Alex as our guides. They were professional and very knowledgeable. It was great to do two of New Zealand's Great Walks on one trip.</p>
+          <footer>Karen · Queen Charlotte &amp; Abel Tasman, 9 days/8 nights · <span class="todo">[Year]</span></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+</body>
+</html>
